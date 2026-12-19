@@ -23,7 +23,7 @@
 | 报告里的「一句原话」 | `live-archive` 的摘录产物，只取大小姐自己的逐字稿原句（jp/zh），不含 SC、弹幕、校勘说明 |
 
 数据包只覆盖 **2026 年**，`data/` 下为 `index.json.gz`、`year-2026.json.gz`、`manifest.json`、`quotes.json`。
-这些文件是离线运行必需的，**必须随仓库提交**（合计约 48 MB，单文件均小于 GitHub 的 100 MB 限制）。
+这些文件是离线运行必需的，**必须随仓库提交**（合计约 50 MB，单文件均小于 GitHub 的 100 MB 限制）。
 
 ## 目录结构
 
@@ -70,18 +70,19 @@ python build_quotes.py
 - **打 tag 推送**：`git tag v1.0.1 && git push origin v1.0.1` → 自动构建并发布同名 Release
 - **手动触发**：GitHub → Actions → Build & Release → Run workflow，填版本号
 
-流程：`npm install` → `python build_dist.py` → `Compress-Archive` 生成
+流程：`npm ci` → `python build_dist.py` → `Compress-Archive` 生成
 `HinomeAnnualReport-win-x64-<tag>.zip` → 上传为 artifact 并由 `softprops/action-gh-release` 发到 Release。
 zip 顶层目录为 `HinomeAnnualReport/`，内含 exe、运行时 dll、locales 和 `resources/app/data/`。
 
-首次推送仓库：
+## 推送到 GitHub
+
+仓库已在本地初始化并完成首次提交（`main` 分支），只差远端：
 
 ```bash
-git init -b main
-git add .
-git commit -m "init: 火羽粉丝年度报告离线生成器"
 git remote add origin <你的仓库地址>
 git push -u origin main
+git tag v1.0.0
+git push origin v1.0.0   # 推送 tag 即触发 Actions 构建并发布 Release
 ```
 
 ## 注意
