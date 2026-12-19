@@ -26,7 +26,8 @@ w.on('message', m => {
   const data = JSON.stringify(r).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
   const html = tpl.replace('__REPORT_DATA__', data);
   fs.writeFileSync(path.join(BASE, 'preview.html'), html, 'utf8');
-  const dir = path.join(process.env.USERPROFILE, 'Documents', 'HinomeAnnualReport');
+  const dir = path.join(process.env.USERPROFILE || process.env.HOME || BASE, 'Documents', 'HinomeAnnualReport');
+  fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, '2026_preview.html'), html, 'utf8');
   console.log('written preview.html + 2026_preview.html');
   console.log('quote', r.quote.tag, r.quote.date, r.quote.lines.length, 'lines |', r.quote.lines[0].zh);
