@@ -24,7 +24,7 @@
 
 1. 解压 release 里的 zip，双击 `HinomeAnnualReport.exe`
 2. 输入 uid 或昵称，点「生成我的年度报告」
-3. 报告自动打开，同时保存在 `文档/HinomeAnnualReport/`
+3. 报告自动打开，同时保存在软件目录下的 `reports/`（源码运行则是项目根目录的 `reports/`）
 
 界面上的两个附加选项：
 

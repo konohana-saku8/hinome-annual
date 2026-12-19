@@ -215,11 +215,14 @@ ipcMain.handle('generate', async (_, payload) => {
   const template = fs.readFileSync(TEMPLATE, 'utf8');
   const data = JSON.stringify(rpt).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
   const html = template.replace('__REPORT_DATA__', data);
-  const portable = fs.existsSync(path.join(__dirname, 'PORTABLE'));
-  const reportsDir = portable
-    ? path.join(app.getPath('documents'), 'HinomeAnnualReport')
-    : path.join(app.getPath('userData'), 'reports');
-  fs.mkdirSync(reportsDir, { recursive: true });
+  // 报告输出到软件所在目录（便携版在 exe 同级，源码运行在项目根目录），不写入 C 盘用户目录
+  const appDir = app.isPackaged ? path.dirname(process.execPath) : __dirname;
+  const reportsDir = path.join(appDir, 'reports');
+  try {
+    fs.mkdirSync(reportsDir, { recursive: true });
+  } catch (e) {
+    return { error: `无法创建报告目录：${reportsDir}（${e.message}）` };
+  }
   const safe = String(rec.n || rec.uid).replace(/[^\w\u3040-\u30ff\u4e00-\u9fff\-]/g, '_');
   const out = path.join(reportsDir,
     mask ? `${chosenYear}_anonymous.html` : `${chosenYear}_${rec.uid}_${safe}.html`);
