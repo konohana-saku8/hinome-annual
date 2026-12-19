@@ -17,7 +17,7 @@ for _stream in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(BASE, "node_modules", "electron", "dist")
 OUT = os.path.join(BASE, "dist", "HinomeAnnualReport")
 APP = os.path.join(OUT, "resources", "app")

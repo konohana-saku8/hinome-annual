@@ -6,8 +6,10 @@
   "private": true,
   "scripts": {
     "start": "electron .",
-    "build:dist": "python build_dist.py",
-    "build:preview": "node build_preview.js"
+    "build:dist": "python scripts/build_dist.py",
+    "build:preview": "node scripts/build_preview.js",
+    "build:quotes": "python scripts/build_quotes.py",
+    "build:data": "python scripts/build_merged_2026.py"
   },
   "devDependencies": {
     "electron": "33.4.11"

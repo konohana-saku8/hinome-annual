@@ -3,7 +3,7 @@ const path = require('path');
 const fs = require('fs');
 const zlib = require('zlib');
 
-const BASE = __dirname;
+const BASE = path.resolve(__dirname, '..');
 const DATA = path.join(BASE, 'data');
 const ix = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(DATA, 'index.json.gz'))).toString());
 const quotes = JSON.parse(fs.readFileSync(path.join(DATA, 'quotes.json'), 'utf8'));

@@ -48,13 +48,14 @@
 main.js / preload.js / report-worker.js   主进程、IPC、数据聚合 Worker
 renderer/                                输入界面
 template.html                            自包含报告模板（占位符 __REPORT_DATA__）
-preview.html                             内置示例报告（build_preview.js 生成）
+preview.html                             内置示例报告（scripts/build_preview.js 生成）
 data/                                    离线数据包（提交到 git）
 icon.png                                 火字 logo（同时写入 exe 图标）
-build_dist.py                            组装绿色便携目录 dist/HinomeAnnualReport/
-build_quotes.py                          从 live-archive 更新 data/quotes.json
-build_preview.js                         重新生成 preview.html
-build_merged_2026.py                     重建 2026 数据包（需本地两库，CI 不跑）
+scripts/
+  build_dist.py                          组装绿色便携目录 dist/HinomeAnnualReport/
+  build_quotes.py                        从 live-archive 更新 data/quotes.json
+  build_preview.js                       重新生成 preview.html
+  build_merged_2026.py                   重建 2026 数据包（需本地两库，CI 不跑）
 docs/                                    README 用的界面与报告预览截图
 .github/workflows/release.yml             构建 + 打 zip + 发布 Release
 ```
@@ -64,19 +65,19 @@ docs/                                    README 用的界面与报告预览截�
 需要 Python 3、Node 22、npm。
 
 ```bash
-npm install          # 取得 electron 33.4.11 的 win32-x64 运行时
-python build_dist.py # 产出 dist/HinomeAnnualReport/（约 268 MB）
-npm start            # 开发时直接跑源码
+npm install                  # 取得 electron 33.4.11 的 win32-x64 运行时
+python scripts/build_dist.py # 产出 dist/HinomeAnnualReport/（约 268 MB）
+npm start                    # 开发时直接跑源码
 ```
 
-`build_dist.py` 依赖 Windows（用 `ctypes` 改写 exe 图标资源），所以 CI 使用 `windows-latest`。
+`scripts/build_dist.py` 依赖 Windows（用 `ctypes` 改写 exe 图标资源），所以 CI 使用 `windows-latest`。
 它会从 `node_modules/electron/dist` 复制运行时，精简 locales 与许可文件，再把应用代码和 `data/` 放进 `resources/app/`。
 
 需要刷新摘录数据时，在有 `live-archive` 项目的机器上：
 
 ```bash
-python build_quotes.py
-# 或 QUOTES_SOURCE=/path/to/live-archive/dist/quotes.json python build_quotes.py
+python scripts/build_quotes.py
+# 或 QUOTES_SOURCE=/path/to/live-archive/dist/quotes.json python scripts/build_quotes.py
 ```
 
 `data/quotes.json` 已随仓库提交，CI 不需要、也不会运行这个脚本。
@@ -88,7 +89,7 @@ python build_quotes.py
 - **打 tag 推送**：`git tag v1.0.1 && git push origin v1.0.1` → 自动构建并发布同名 Release
 - **手动触发**：GitHub → Actions → Build & Release → Run workflow，填版本号
 
-流程：`npm ci` → `python build_dist.py` → `Compress-Archive` 生成
+流程：`npm ci` → `python scripts/build_dist.py` → `Compress-Archive` 生成
 `HinomeAnnualReport-win-x64-<tag>.zip` → 上传为 artifact 并由 `softprops/action-gh-release` 发到 Release。
 zip 顶层目录为 `HinomeAnnualReport/`，内含 exe、运行时 dll、locales 和 `resources/app/data/`。
 

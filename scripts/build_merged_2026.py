@@ -16,7 +16,7 @@ import gzip
 import json
 import os
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PHONE = os.path.join(BASE, "phone-2026.json.gz")
 OLD = os.path.join(BASE, "data-old-20261219")
 OUT = os.path.join(BASE, "data")

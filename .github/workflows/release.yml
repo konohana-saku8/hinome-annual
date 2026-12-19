@@ -38,7 +38,7 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: 构建绿色便携目录
-        run: python build_dist.py
+        run: python scripts/build_dist.py
 
       - name: 打包 zip
         shell: pwsh

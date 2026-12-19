@@ -7,7 +7,7 @@
 import json
 import os
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # 默认指向同级目录的 live-archive 产物；CI 不需要运行本脚本（data/quotes.json 已随仓库提交）
 SRC = os.environ.get("QUOTES_SOURCE") or os.path.join(BASE, "..", "live-archive", "dist", "quotes.json")
 OUT = os.path.join(BASE, "data", "quotes.json")
