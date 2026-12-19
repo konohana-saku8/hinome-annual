@@ -67,7 +67,7 @@ docs/                                    README 用的界面与报告预览截�
 ```bash
 npm install                  # 取得 electron 33.4.11 的 win32-x64 运行时
 python scripts/build_dist.py # 产出 dist/HinomeAnnualReport/（约 268 MB）
-npm start                    # 开发时直接跑源码
+npm start                    # 开发时直接跑源码（scripts/start.js 自动清除 ELECTRON_RUN_AS_NODE / NODE_OPTIONS）
 ```
 
 `scripts/build_dist.py` 依赖 Windows（用 `ctypes` 改写 exe 图标资源），所以 CI 使用 `windows-latest`。

@@ -5,7 +5,7 @@
   "main": "main.js",
   "private": true,
   "scripts": {
-    "start": "electron .",
+    "start": "node scripts/start.js",
     "build:dist": "python scripts/build_dist.py",
     "build:preview": "node scripts/build_preview.js",
     "build:quotes": "python scripts/build_quotes.py",
