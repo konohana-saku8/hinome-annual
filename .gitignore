@@ -1,0 +1,16 @@
+# 运行时与构建产物（由 GitHub Actions 生成并发布到 Release）
+node_modules/
+dist/
+*.zip
+
+# 本地数据缓存与旧数据备份（data/ 里的离线数据包必须提交）
+data-old-*/
+phone-*.json.gz
+
+# 本地生成的报告
+reports/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+*.log

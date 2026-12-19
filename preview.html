@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>火羽粉丝年度报告</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#080b18; --bg2:#10162e; --ink:#f7f8ff; --muted:#aab3d2;
+  --pink:#ff6b96; --orange:#ffb56b; --violet:#8b8bff; --cyan:#63d9e8;
+  --card:rgba(255,255,255,.055); --line:rgba(255,255,255,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(900px 600px at 15% -10%,rgba(139,139,255,.20),transparent 60%),
+             radial-gradient(800px 600px at 90% 15%,rgba(255,107,150,.16),transparent 60%),
+             radial-gradient(900px 700px at 50% 110%,rgba(99,217,232,.10),transparent 60%);
+}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;
+  background:linear-gradient(90deg,var(--violet),var(--pink),var(--orange));box-shadow:0 0 14px var(--pink)}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 24px}
+section{min-height:100vh;display:flex;align-items:center;padding:100px 0;position:relative}
+.sec{width:100%;opacity:0;transform:translateY(46px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1)}
+.sec.visible{opacity:1;transform:none}
+.label{font-size:13px;letter-spacing:.32em;color:var(--pink);font-weight:700;margin-bottom:18px}
+h2{font-size:clamp(30px,5.5vw,52px);line-height:1.2;margin:0 0 14px;letter-spacing:.02em;
+  background:linear-gradient(100deg,#fff 10%,#ffd9e5 50%,#ffe6c6 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:16px;line-height:1.8;margin:0 0 36px;max-width:720px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;
+  backdrop-filter:blur(14px);box-shadow:0 18px 60px rgba(0,0,0,.25)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:760px){.g3,.g4{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}}
+
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 9s ease-in-out infinite alternate}
+.o1{width:380px;height:380px;background:#ff6b96;top:12%;left:8%}
+.o2{width:420px;height:420px;background:#8b8bff;bottom:6%;right:6%;animation-delay:-3s}
+.o3{width:260px;height:260px;background:#ffb56b;top:45%;left:45%;animation-delay:-6s;opacity:.35}
+@keyframes float{to{transform:translate(40px,-50px) scale(1.08)}}
+.hero .inner{position:relative;z-index:2}
+.year-tag{display:inline-block;padding:7px 18px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,255,255,.07);letter-spacing:.3em;font-size:13px;margin-bottom:28px}
+.hero h1{font-size:clamp(38px,8vw,88px);line-height:1.08;margin:0 0 20px;font-weight:800;
+  background:linear-gradient(115deg,#fff,#ffc6d9 35%,#ffd9a8 65%,#b9c4ff);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 30px rgba(255,107,150,.25))}
+.hero .who{margin-top:18px;color:#dfe4fa;font-size:18px}
+.hero .who b{color:var(--orange)}
+.keyword{font-size:clamp(56px,12vw,132px);font-weight:900;letter-spacing:.08em;margin:26px 0 6px;
+  background:linear-gradient(180deg,#fff,#ff9db9);-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:glow 3.5s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 26px rgba(255,107,150,.55))}}
+.hero .keys{color:var(--muted);font-size:15px;letter-spacing:.16em}
+.scroll-hint{margin-top:60px;color:var(--muted);font-size:12px;letter-spacing:.3em;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.35}}
+
+/* numbers */
+.stat{padding:30px 22px;text-align:center;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;inset:auto -30% -70% -30%;height:120px;background:radial-gradient(ellipse,rgba(255,107,150,.18),transparent 70%)}
+.stat .num{font-size:clamp(38px,6vw,64px);font-weight:800;line-height:1;
+  background:linear-gradient(120deg,#fff,#ffbdd2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .unit{font-size:16px;color:var(--muted);margin-left:5px}
+.stat .name{margin-top:12px;color:#d6dcf5;font-size:14px;letter-spacing:.12em}
+
+/* quote / timeline */
+.quote{border-left:3px solid var(--pink);padding:6px 0 6px 20px;font-size:20px;line-height:1.7;color:#fff}
+.meta-line{color:var(--muted);font-size:14px;margin-top:18px;line-height:1.8}
+.timeline{display:flex;gap:16px;align-items:flex-start;margin-top:24px}
+.dot{width:13px;height:13px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 7px rgba(255,107,150,.16);margin-top:7px;flex:none}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:15px}
+.chip em{font-style:normal;color:var(--pink);margin-left:7px;font-size:12px}
+.msg-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.msg-list li{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 18px;
+  border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+.msg-list .txt{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msg-list .cnt{color:var(--orange);font-weight:700;flex:none}
+
+/* bars */
+.bars{display:flex;align-items:flex-end;gap:5px;height:150px;padding-top:10px}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.bar{width:100%;border-radius:6px 6px 3px 3px;min-height:3px;background:linear-gradient(180deg,var(--pink),var(--violet));transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.bar-label{font-size:10px;color:var(--muted)}
+.title-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.title-row h3{font-size:18px;margin:0}
+.title-row span{color:var(--muted);font-size:13px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-month{margin-bottom:22px}
+.cal-month h4{font-size:12px;color:var(--muted);margin:0 0 8px;font-weight:500}
+.cal-cell{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.06)}
+.cal-cell.on{background:linear-gradient(135deg,var(--pink),var(--orange));box-shadow:0 0 8px rgba(255,107,150,.35)}
+.cal-cell.empty{background:transparent}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-wrap{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+@media(max-width:760px){.cal-wrap{grid-template-columns:repeat(3,1fr)}}
+
+/* donut */
+.donut{width:210px;height:210px;border-radius:50%;position:relative;display:grid;place-items:center;flex:none}
+.donut::before{content:"";position:absolute;inset:26px;border-radius:50%;background:var(--bg2);border:1px solid var(--line)}
+.donut .mid{position:relative;text-align:center;z-index:1}
+.donut .mid b{font-size:30px;display:block}
+.donut .mid small{color:var(--muted);font-size:12px}
+.legend{display:grid;gap:14px;flex:1}
+.legend div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:9px;font-size:15px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:9px}
+
+/* titles */
+.badge{padding:26px 22px;border-radius:20px;border:1px solid var(--line);
+  background:linear-gradient(145deg,rgba(255,107,150,.13),rgba(139,139,255,.07))}
+.badge .icon{font-size:30px;margin-bottom:14px}
+.badge b{font-size:21px;display:block;margin-bottom:9px;color:#fff}
+.badge p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+
+/* rank */
+.rank-big{font-size:clamp(60px,12vw,120px);font-weight:900;line-height:1;
+  background:linear-gradient(120deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.track{height:10px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin-top:22px}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--violet),var(--pink),var(--orange));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+
+/* extra */
+.mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mini{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.mini b{font-size:22px;display:block;font-weight:800;color:#fff}
+.mini span{font-size:12px;color:var(--muted)}
+.mini-list{display:grid;gap:9px}
+.mini-list .row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 14px;
+  border-radius:12px;background:rgba(255,255,255,.045);font-size:14px;line-height:1.5}
+.mini-list .row b{color:var(--orange);font-weight:700;flex:none}
+
+/* share */
+.share{text-align:center}
+.share .text{font-size:clamp(19px,3vw,26px);line-height:1.9;max-width:720px;margin:0 auto 30px;color:#fff}
+button{cursor:pointer;border:0;border-radius:999px;padding:14px 32px;font-size:15px;font-weight:700;color:#241026;
+  background:linear-gradient(100deg,#ffc6d9,#ffd9a8);box-shadow:0 10px 30px rgba(255,150,180,.25);font-family:inherit}
+button:active{transform:scale(.97)}
+footer{color:var(--muted);font-size:12px;line-height:1.9;text-align:center;padding:50px 24px 70px;max-width:820px;margin:0 auto}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<section class="hero">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="inner wrap">
+    <div class="year-tag" id="yearTag"></div>
+    <h1>火羽粉丝年度报告</h1>
+    <div class="who" id="who"></div>
+    <div class="keyword" id="keyword"></div>
+    <div class="keys" id="keys"></div>
+    <div class="scroll-hint">向 下 滚 动 · 开 启 回 忆</div>
+  </div>
+</section>
+
+<section><div class="wrap sec">
+  <div class="label">01 / 初 遇</div>
+  <h2>那一年，我们相遇</h2>
+  <p class="sub" id="firstSub"></p>
+  <div class="card">
+    <div class="timeline"><div class="dot"></div><div>
+      <div class="meta-line" id="firstMeta"></div>
+      <div class="quote" id="firstQuote"></div>
+      <div class="meta-line" id="lastMeta"></div>
+    </div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap sec">
+  <div class="label">02 / 数 字</div>
+  <h2>你的年度数据</h2>
+  <p class="sub">每一条弹幕、每一次上舰，都是你在这里留下的痕迹。</p>
+  <div class="grid g4" id="statGrid"></div>
+  <div class="card" style="margin-top:18px">
+    <div class="title-row"><h3>连续打卡</h3><span id="streakText"></span></div>
+    <div class="track"><div class="fill" id="streakFill"></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap sec">
+  <div class="label">03 / 弹 幕</div>
+  <h2>你说过的话</h2>
+  <p class="sub">有些话重复了很多遍，有些话只说了一次，但都被记下来了。</p>
+  <div class="grid g2">
+    <div class="card"><div class="title-row"><h3>最常说的</h3><span>按重复次数</span></div><ul class="msg-list" id="msgList"></ul></div>
+    <div class="card"><div class="title-row"><h3>年度高频词</h3><span>自动分词统计</span></div><div class="chips" id="wordChips"></div>
+      <div class="title-row" style="margin-top:26px"><h3>你的表情</h3><span>常用颜文字 / emoji</span></div><div class="chips" id="emojiChips"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px"><div class="title-row"><h3>最长的一条弹幕</h3><span id="longestLen"></span></div><div class="quote" id="longest"></div></div>
+</div></section>
+
+<section><div class="wrap sec">
+  <div class="label">04 / 时 光</div>
+  <h2>你出现的时刻</h2>
+  <p class="sub">凌晨三点还是晚上八点？看看你的生物钟长什么样。</p>
+  <div class="card"><div class="title-row"><h3>24 小时分布</h3><span>互动次数</span></div><div class="bars" id="hourBars"></div></div>
+  <div class="card" style="margin-top:18px"><div class="title-row"><h3>12 个月分布</h3><span>互动次数</span></div><div class="bars" id="monthBars"></div></div>
+  <div class="card" style="margin-top:18px"><div class="title-row"><h3>陪伴日历</h3><span id="activeDays"></span></div><div class="cal-wrap" id="calendar"></div></div>
+</div></section>
+
+<section><div class="wrap sec">
+  <div class="label">05 / 应 援</div>
+  <h2>金量为爱发电</h2>
+  <p class="sub">这里的金额来自弹幕存档中的礼物 / 上舰 / SC 记录，仅作纪念。</p>
+  <div class="card" style="display:flex;gap:36px;align-items:center;flex-wrap:wrap">
+    <div class="donut" id="donut"><div class="mid"><b id="donutTotal"></b><small>年度应援 ¥</small></div></div>
+    <div class="legend" id="spendLegend"></div>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><div class="title-row"><h3>上舰记录</h3><span>按等级</span></div><div class="chips" id="guardLevels"></div></div>
+    <div class="card"><div class="title-row"><h3>最贵的一笔</h3><span id="maxTime"></span></div><div class="quote" id="maxText"></div><div class="meta-line" id="maxAmount"></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap sec">
+  <div class="label">06 / 称 号</div>
+  <h2>今年你是这样的粉丝</h2>
+  <p class="sub">根据这一年的真实互动生成，不一定准确，但一定用心。</p>
+  <div class="grid g3" id="badges"></div>
+</div></section>
+
+<section><div class="wrap sec">
+  <div class="label">07 / 排 名</div>
+  <h2>你并不孤单</h2>
+  <p class="sub" id="rankSub"></p>
+  <div class="card">
+    <div class="rank-big" id="rankBig"></div>
+    <div class="track"><div class="fill" id="rankFill"></div></div>
+    <div class="meta-line" id="rankNote"></div>
+  </div>
+</div></section>
+
+<section><div class="wrap sec">
+  <div class="label">08 / 更 多</div>
+  <h2>一些更细的痕迹</h2>
+  <p class="sub">把这一年再拆细一点：你说话的方式、节奏，还有陪你一起守夜的人。</p>
+  <div class="grid g2">
+    <div class="card">
+      <div class="title-row"><h3>你的深夜画像</h3><span id="funNight"></span></div>
+      <div class="chips" id="funNightChips" style="margin-bottom:22px"></div>
+      <div class="title-row"><h3>弹幕语言构成</h3><span id="funLangTotal"></span></div>
+      <ul class="msg-list" id="funLang"></ul>
+    </div>
+    <div class="card">
+      <div class="title-row"><h3>弹幕节奏</h3><span>按发送时间统计</span></div>
+      <div class="mini-grid" id="funRhythm"></div>
+      <div class="title-row" style="margin-top:26px"><h3>最投入的一天 / 一场</h3></div>
+      <div class="mini-list" id="funPeak"></div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <div class="title-row"><h3>同场搭子</h3><span id="funBuddyNote"></span></div>
+      <div class="mini-list" id="funBuddies"></div>
+    </div>
+    <div class="card">
+      <div class="title-row"><h3>全站名场面</h3><span id="funGlobalNote"></span></div>
+      <div class="mini-list" id="funGlobal"></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap sec">
+  <div class="label">09 / 一 句 原 话</div>
+  <h2>留一句给你</h2>
+  <p class="sub">从直播档案的摘录里随机抽了一条，都是大小姐自己说过的话。</p>
+  <div class="card" id="quoteCard">
+    <div class="chips" id="quoteMeta" style="margin-bottom:24px"></div>
+    <div class="quote" id="quoteZh" style="font-size:19px;line-height:1.95"></div>
+    <div class="meta-line" id="quoteJp"></div>
+    <div class="meta-line" id="quoteFrom"></div>
+  </div>
+</div></section>
+
+<section><div class="wrap sec">
+  <div class="label">10 / 分 享</div>
+  <h2>把这一年带走</h2>
+  <div class="card share">
+    <p class="text" id="shareText"></p>
+    <button id="copyBtn">复制年度总结文案</button>
+  </div>
+</div></section>
+
+<footer id="notes"></footer>
+
+<script id="report-data" type="application/json">{"meta":{"year":2026,"uid":"0","name":"越***","names":["越***","我***","-***","小***","究***","夢***","C***","s***"],"generatedAt":"2026-12-19 01:47:55","hasData":true},"hero":{"keyword":"夜守","keywords":["深夜守夜人","复读机","弹幕能手"]},"stats":{"messages":358,"gifts":0,"guards":0,"sc":0,"enters":0,"eventTotal":358,"sessions":1,"days":1,"streak":1,"watchMinutes":51,"totalSpend":0,"rankPercent":98.3,"rankTotal":56657,"rankText":"你的弹幕数超过了 98.3% 的观众"},"first":{"time":"2026-11-11 00:20:33","short":"11-11 00:20","title":"【B限】ひの雑！！","message":"[比心][比心]"},"last":{"time":"2026-11-11 00:33:30","short":"11-11 00:33","title":"【B限】ひの雑！！","message":"[比心]"},"firstAllTime":"2026-11-11 00:20:33","hours":[358,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"months":[0,0,0,0,0,0,0,0,0,0,358,0],"activeDates":["2026-11-11"],"topMessages":[{"text":"晚上好","count":9},{"text":"prprprprpr","count":5},{"text":"打call","count":5},{"text":"prprpr","count":4},{"text":"mua","count":4},{"text":"prprprprprprprprprprprprprprprprprprprprprprprprprpr","count":2},{"text":"暗中观察","count":2},{"text":"晚上好呀","count":2}],"words":[{"text":"比心","count":12},{"text":"表情包","count":6},{"text":"小姐","count":9},{"text":"表情","count":7},{"text":"暗中观察","count":2},{"text":"情包","count":6},{"text":"喜欢","count":4},{"text":"暗中观","count":2},{"text":"中观察","count":2},{"text":"收藏集","count":2},{"text":"阿姨","count":4},{"text":"葛根汤","count":2}],"emojis":[{"text":"[赞]","count":3},{"text":"[大笑]","count":2},{"text":"[笑哭]","count":1},{"text":"[滑稽]","count":1},{"text":"🐧","count":1},{"text":"🤔","count":1},{"text":"[委屈]","count":1}],"longest":"prprprprprprprprprprprprprprprprprprprprprprprprprpr","spend":{"gift":0,"guard":0,"sc":0,"total":0,"levels":[],"maxSingle":null},"titles":[{"name":"深夜守夜人","desc":"你的互动有 100% 落在 23:00–05:00，火羽的夜宵搭子。"},{"name":"复读机","desc":"「晚上好」被你说了 9 次。"},{"name":"弹幕能手","desc":"一年 358 条弹幕，弹幕区有你的固定席位。"}],"fun":{"language":{"japanese":8,"chinese":132,"sticker":179,"emoji":1,"other":38,"total":358},"rhythm":{"nightRatio":100,"peakHour":0,"peakCount":358,"medianGap":0,"fastestGap":0,"maxPerDay":{"date":"2026-11-11","count":358},"maxPerLive":{"date":"2026-11-11","title":"【B限】ひの雑！！","count":358}},"buddies":{"total":3290,"fullAttendance":3290,"list":[{"name":"越离尘","lids":1,"messages":508},{"name":"御坂19106号","lids":1,"messages":366},{"name":"站不起来的青梅","lids":1,"messages":326},{"name":"究极生物城之内","lids":1,"messages":233},{"name":"鳥轡","lids":1,"messages":167}]},"global":{"topLive":{"date":"2026-10-12","title":"【B限】ひの雑！！","count":74152},"topUser":{"name":"御坂19106号","count":13461},"myTopLive":{"date":"2026-11-11","title":"【B限】ひの雑！！","count":22811},"userCount":56657}},"shareText":"2026 年，我在「火羽ひのめ」的直播间发了 358 条弹幕，出勤 1 场，陪伴了 1 天。我的年度关键词是「夜守」。","notes":"数据来源：手机 live-capture 与 hinome-events 的 2026 年弹幕存档。发过弹幕的直播按整场计入出勤与在场时长，不代表实际观看情况；历史同传内容非官方翻译，仅按原文记录。","quote":{"date":"11-26","t":"00:37:41","tag":"自嘲","lines":[{"jp":"みんなずっとお嬢様と呼んでますが何か由来がありますかって わかんない","zh":"大家一直叫我大小姐，是有什么由来吗？我也不知道"},{"jp":"それさマジでさこれさ私ずっと言ってるんだけど","zh":"那个啊，真的，这个啊，我一直都在说的"},{"jp":"私さなんでお嬢様って言われてるのか自分でもわかってないんだよ","zh":"我自己也不知道为什么会被叫大小姐啊"},{"jp":"正直私もう何年も前からお嬢様って言われてるけど 正直ね理由全くわかってない","zh":"说实话，我从好几年前就被叫大小姐了，但老实说完全不知道原因"},{"jp":"なんでそう言われてるのか全くわかんない","zh":"完全搞不懂为什么会被这么说"},{"jp":"昔のリスナーってもういないから","zh":"以前的老观众现在都不在了"},{"jp":"なんで言われてるのか全く分かんないままなんですよね","zh":"就一直搞不懂为什么会被这么说"},{"jp":"昔のリスナーいないから","zh":"因为以前的老观众都不在了"},{"jp":"な、なんでそういうのやってんだろう?","zh":"为、为什么要做这种事呢？"},{"jp":"いや影崩しとかよりもっと前からねお嬢様って言われてたの確か","zh":"不是，比起影崩之类的，更早之前确实就被叫做大小姐了"}]}}</script>
+<script>
+const R = JSON.parse(document.getElementById('report-data').textContent);
+const $ = id => document.getElementById(id);
+const nf = n => Number(n || 0).toLocaleString('zh-CN');
+
+$('yearTag').textContent = R.meta.year + ' · ANNUAL REPORT';
+$('who').innerHTML = '致 <b>' + (R.meta.name || R.meta.uid) + '</b> · uid ' + R.meta.uid;
+$('keyword').textContent = R.hero.keyword;
+$('keys').textContent = R.hero.keywords.map((k,i) => (i+1) + ' / ' + k).join('　·　');
+
+$('firstSub').textContent = R.first
+  ? '你第一次出现在这份存档里是 ' + R.first.time + '。从那天起，弹幕区多了一个熟悉的 ID。'
+  : '这一年，你们还没有在这份存档里相遇。换一个年份也许能看到更早的故事。';
+$('firstMeta').textContent = R.first
+  ? R.first.time + '　·　' + (R.first.title || '未知场次')
+      + (R.firstAllTime && R.firstAllTime.slice(0,4) !== String(R.meta.year) ? '　·　全档案首见：' + R.firstAllTime : '')
+  : '暂无记录';
+$('firstQuote').textContent = R.first ? '「' + R.first.message + '」' : '—';
+$('lastMeta').textContent = R.last ? '这一年最后一次互动：' + R.last.time + '　·　' + (R.last.title || '') : '';
+
+const stats = [
+  [R.stats.messages, '条', '发送弹幕'],
+  [R.stats.sessions, '场', '出勤直播'],
+  [R.stats.days, '天', '追播天数'],
+  [R.stats.watchMinutes, '分', '全场在场时长']
+];
+$('statGrid').innerHTML = stats.map(s =>
+  '<div class="card stat"><div><span class="num" data-to="' + s[0] + '">0</span><span class="unit">' + s[1] + '</span></div><div class="name">' + s[2] + '</div></div>'
+).join('');
+$('streakText').textContent = '最长连续 ' + R.stats.streak + ' 天（跳过未开播日），共 ' + R.stats.days + ' 天有互动';
+$('streakFill').dataset.width = Math.min(100, R.stats.streak / Math.max(R.stats.days,1) * 100) + '%';
+
+$('msgList').innerHTML = R.topMessages.length
+  ? R.topMessages.map(m => '<li><span class="txt">' + esc(m.text) + '</span><span class="cnt">× ' + m.count + '</span></li>').join('')
+  : '<li><span class="txt">这一年还没有文字弹幕</span></li>';
+$('wordChips').innerHTML = R.words.map(w => '<span class="chip">' + esc(w.text) + '<em>' + w.count + '</em></span>').join('') || '<span class="chip">暂无</span>';
+$('emojiChips').innerHTML = R.emojis.map(w => '<span class="chip">' + esc(w.text) + '<em>' + w.count + '</em></span>').join('') || '<span class="chip">暂无</span>';
+$('longest').textContent = R.longest ? '「' + R.longest + '」' : '—';
+$('longestLen').textContent = R.longest ? Array.from(R.longest).length + ' 字' : '';
+
+function bars(el, arr, labels){
+  const max = Math.max(1, ...arr);
+  el.innerHTML = arr.map((v,i) =>
+    '<div class="bar-wrap"><div class="bar" style="height:' + Math.max(2, v/max*100) + '%" title="' + v + '"></div><div class="bar-label">' + (labels ? labels[i] : '') + '</div></div>'
+  ).join('');
+}
+bars($('hourBars'), R.hours, Array.from({length:24},(_,i)=> i%4===0 ? i : ''));
+bars($('monthBars'), R.months, Array.from({length:12},(_,i)=> (i+1) + '月'));
+$('activeDays').textContent = R.activeDates.length + ' / ' + new Date(R.meta.year,11,31).getDate() + ' 天';
+
+const active = new Set(R.activeDates);
+$('calendar').innerHTML = Array.from({length:12},(_,m)=>{
+  const first = new Date(R.meta.year,m,1), days = new Date(R.meta.year,m+1,0).getDate();
+  let cells = '';
+  for(let i=0;i<first.getDay();i++) cells += '<div class="cal-cell empty"></div>';
+  for(let d=1;d<=days;d++){
+    const key = R.meta.year + '-' + String(m+1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+    cells += '<div class="cal-cell' + (active.has(key)?' on':'') + '" title="' + key + '"></div>';
+  }
+  return '<div class="cal-month"><h4>' + (m+1) + ' 月</h4><div class="cal-grid">' + cells + '</div></div>';
+}).join('');
+
+const sp = R.spend;
+$('donutTotal').textContent = nf(Math.round(sp.total));
+const total = Math.max(sp.total, 0.01);
+const g = sp.gift/total*100, gd = sp.guard/total*100, sc = sp.sc/total*100;
+$('donut').style.background = 'conic-gradient(var(--pink) 0 ' + g + '%, var(--violet) ' + g + '% ' + (g+gd) + '%, var(--orange) ' + (g+gd) + '% 100%)';
+$('spendLegend').innerHTML = [
+  ['礼物','var(--pink)',sp.gift],['上舰','var(--violet)',sp.guard],['SC','var(--orange)',sp.sc]
+].map(x => '<div><span><i style="background:' + x[1] + '"></i>' + x[0] + '</span><b>¥ ' + nf(x[2]) + '</b></div>').join('')
+  + '<div><span>合计</span><b>¥ ' + nf(sp.total) + '</b></div>';
+$('guardLevels').innerHTML = sp.levels.length
+  ? sp.levels.map(l => '<span class="chip">' + esc(l.name) + '<em>× ' + l.count + '</em></span>').join('')
+  : '<span class="chip">这一年还没有上舰</span>';
+$('maxTime').textContent = sp.maxSingle ? sp.maxSingle.time : '';
+$('maxText').textContent = sp.maxSingle ? '「' + sp.maxSingle.text + '」' : '—';
+const typeName = { gift: '礼物', guard: '上舰', sc: 'SC' };
+$('maxAmount').textContent = sp.maxSingle ? '¥ ' + nf(sp.maxSingle.amount) + ' · ' + (typeName[sp.maxSingle.type] || sp.maxSingle.type) : '';
+
+$('badges').innerHTML = R.titles.map((t,i) =>
+  '<div class="badge"><div class="icon">' + ['🌙','🛡️','💬','📅','💎','🔁','🏅','🎬','🤝'][i%9] + '</div><b>' + esc(t.name) + '</b><p>' + esc(t.desc) + '</p></div>'
+).join('');
+
+$('rankSub').textContent = R.stats.rankText;
+$('rankBig').textContent = R.stats.rankPercent ? (Math.floor(R.stats.rankPercent*10)/10).toFixed(1) + '%' : '—';
+$('rankFill').dataset.width = (R.stats.rankPercent || 0) + '%';
+$('rankNote').textContent = '比较范围：' + R.meta.year + ' 年内发过文字弹幕的 ' + nf(R.stats.rankTotal) + ' 位观众，按弹幕条数计算。';
+
+const F = R.fun || {};
+if (F.language) {
+  $('funNight').textContent = nf(F.language.total) + ' 条弹幕';
+  $('funNightChips').innerHTML = [
+    '深夜 23:00–05:00 占 ' + F.rhythm.nightRatio + '%',
+    '最活跃 ' + F.rhythm.peakHour + ':00（' + F.rhythm.peakCount + ' 条）'
+  ].map(t => '<span class="chip">' + esc(t) + '</span>').join('');
+  $('funLangTotal').textContent = '共 ' + nf(F.language.total) + ' 条';
+  const langRows = [['日文', F.language.japanese], ['中文', F.language.chinese],
+    ['表情包 / 图片', F.language.sticker], ['纯 emoji', F.language.emoji], ['其他', F.language.other]];
+  $('funLang').innerHTML = langRows.filter(x => x[1] > 0).map(x =>
+    '<li><span class="txt">' + x[0] + '</span><span class="cnt">' + nf(x[1]) + ' 条 · '
+    + Math.round(x[1] / Math.max(1, F.language.total) * 100) + '%</span></li>'
+  ).join('') || '<li><span class="txt">这一年还没有弹幕</span></li>';
+  $('funRhythm').innerHTML = [
+    [F.rhythm.medianGap + ' 秒', '两条弹幕的中位间隔'],
+    [F.rhythm.fastestGap + ' 秒', '最快一次连发'],
+    [(F.language.total / Math.max(1, R.stats.days)).toFixed(1), '平均每个追播日发弹幕'],
+    [(F.language.total / Math.max(1, R.stats.sessions)).toFixed(1), '平均每场发弹幕']
+  ].map(x => '<div class="mini"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join('');
+  const peakRows = [];
+  if (F.rhythm.maxPerDay) peakRows.push(['一天最多 ' + F.rhythm.maxPerDay.count + ' 条', F.rhythm.maxPerDay.date]);
+  if (F.rhythm.maxPerLive) peakRows.push(['单场最多 ' + F.rhythm.maxPerLive.count + ' 条',
+    F.rhythm.maxPerLive.date + ' · ' + (F.rhythm.maxPerLive.title || '')]);
+  $('funPeak').innerHTML = peakRows.map(x => '<div class="row"><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b></div>').join('') || '<div class="row"><span>暂无</span></div>';
+}
+if (F.buddies) {
+  $('funBuddyNote').textContent = nf(F.buddies.total) + ' 位同场观众 · ' + F.buddies.fullAttendance + ' 位全勤重合';
+  $('funBuddies').innerHTML = F.buddies.list.map(b =>
+    '<div class="row"><span>' + esc(b.name || '某位观众') + '</span><b>' + b.lids + ' 场 · ' + nf(b.messages) + ' 条</b></div>'
+  ).join('') || '<div class="row"><span>这一年还没有同场观众</span></div>';
+}
+if (F.global) {
+  $('funGlobalNote').textContent = nf(F.global.userCount) + ' 位观众发过弹幕';
+  const rows = [];
+  if (F.global.topLive) rows.push('全年最热闹：' + F.global.topLive.date + '（' + nf(F.global.topLive.count) + ' 条）');
+  if (F.global.topUser) rows.push('弹幕最多：' + (F.global.topUser.name || '某位观众') + '（' + nf(F.global.topUser.count) + ' 条）');
+  if (F.global.myTopLive) rows.push('你参与过最热闹的一场：' + F.global.myTopLive.date + '（' + nf(F.global.myTopLive.count) + ' 条）');
+  $('funGlobal').innerHTML = rows.map(t => '<div class="row"><span>' + esc(t) + '</span></div>').join('');
+}
+
+const Q = R.quote;
+if (Q && Q.lines && Q.lines.length) {
+  $('quoteMeta').innerHTML = [
+    Q.tag ? '<span class="chip">' + esc(Q.tag) + '</span>' : '',
+    Q.date ? '<span class="chip">' + esc(Q.date) + (Q.t ? ' · ' + esc(Q.t) : '') + '</span>' : '',
+  ].join('');
+  $('quoteZh').innerHTML = Q.lines.map(l => '<div style="margin-bottom:7px">' + esc(l.zh) + '</div>').join('');
+  const jpLines = Q.lines.slice(0, 3).map(l => l.jp).filter(Boolean);
+  $('quoteJp').textContent = jpLines.length ? '日文原句：' + jpLines.join(' / ') : '';
+  $('quoteFrom').textContent = '摘自直播档案的摘录 · 每次生成随机抽一句';
+} else {
+  const qsec = $('quoteCard').closest('section');
+  if (qsec) qsec.style.display = 'none';
+}
+
+$('shareText').textContent = R.shareText;
+$('notes').textContent = R.notes + '　生成时间：' + R.meta.generatedAt;
+$('copyBtn').onclick = async () => {
+  try { await navigator.clipboard.writeText(R.shareText); $('copyBtn').textContent = '已复制 ✓'; }
+  catch(e){ $('copyBtn').textContent = '复制失败，请手动选择文本'; }
+};
+
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(!e.isIntersecting) return;
+    e.target.classList.add('visible');
+    e.target.querySelectorAll('[data-to]').forEach(el => {
+      const to = Number(el.dataset.to), t0 = performance.now(), dur = 1100;
+      const step = now => {
+        const p = Math.min(1,(now-t0)/dur);
+        el.textContent = nf(Math.round(to*(1-Math.pow(1-p,3))));
+        if(p<1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    e.target.querySelectorAll('[data-width]').forEach(el => { el.style.width = el.dataset.width; });
+  });
+},{threshold:.25});
+document.querySelectorAll('.sec').forEach(el => io.observe(el));
+
+window.addEventListener('scroll',()=>{
+  const h = document.documentElement;
+  $('progress').style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100) + '%';
+});
+</script>
+</body>
+</html>

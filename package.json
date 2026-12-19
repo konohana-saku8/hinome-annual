@@ -1,0 +1,15 @@
+{
+  "name": "hinome-annual-report",
+  "version": "1.0.0",
+  "description": "火羽ひのめ粉丝年度总结生成器（离线桌面版）",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:dist": "python build_dist.py",
+    "build:preview": "node build_preview.js"
+  },
+  "devDependencies": {
+    "electron": "33.4.11"
+  }
+}

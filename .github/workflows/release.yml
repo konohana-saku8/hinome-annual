@@ -1,0 +1,77 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '发布版本号，例如 v1.0.1（同时作为 Release tag 与文件名后缀）'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 准备 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 准备 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 安装 Electron 运行时
+        run: npm ci --no-audit --no-fund
+
+      - name: 构建绿色便携目录
+        run: python build_dist.py
+
+      - name: 打包 zip
+        shell: pwsh
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          $tag = if ($env:GITHUB_REF -like 'refs/tags/*') {
+            $env:GITHUB_REF.Substring(10)
+          } else {
+            '${{ github.event.inputs.tag }}'
+          }
+          if (-not $tag) { $tag = "v$env:GITHUB_RUN_NUMBER" }
+          $zip = "dist/HinomeAnnualReport-win-x64-$tag.zip"
+          Compress-Archive -Path 'dist/HinomeAnnualReport' -DestinationPath $zip -CompressionLevel Optimal -Force
+          $item = Get-Item $zip
+          Write-Host "zip: $($item.FullName) ($([math]::Round($item.Length / 1MB, 1)) MB)"
+          "ASSET=$zip" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "RELEASE_TAG=$tag" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: 上传构建产物（调试用）
+        uses: actions/upload-artifact@v4
+        with:
+          name: portable-zip
+          path: ${{ env.ASSET }}
+          retention-days: 14
+
+      - name: 发布 GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          name: 火羽粉丝年度报告 ${{ env.RELEASE_TAG }}
+          files: ${{ env.ASSET }}
+          generate_release_notes: true
+          body: |
+            离线绿色便携版，解压后运行 `HinomeAnnualReport.exe` 即可，无需安装、无需联网。
+
+            - 数据已打包在 `resources/app/data/`，只覆盖 2026 年
+            - 报告会保存到 `文档/HinomeAnnualReport/`
+            - 勾选「匿名分享」可生成名称与 uid 打码的报告；「查看示例报告」可预览效果
+            - 首次启动 Windows SmartScreen 可能拦截，选择「更多信息 → 仍要运行」

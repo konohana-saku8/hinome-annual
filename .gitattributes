@@ -1,0 +1,4 @@
+# 离线数据包与图标是二进制，禁止换行转换与 diff 压缩
+*.gz binary
+*.png binary
+*.zip binary
