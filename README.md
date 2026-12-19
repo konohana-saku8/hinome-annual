@@ -3,6 +3,23 @@
 面向粉丝的 Windows 桌面应用：输入 B 站 uid 或直播间昵称，在本机生成一份 2026 年度总结报告（HTML）。
 全部离线完成，不联网、不上传任何数据。
 
+## 效果预览
+
+输入界面：
+
+![输入界面](docs/preview-app.png)
+
+生成的年度报告（示例来自内置的匿名预览版 `preview.html`）：
+
+![报告首页](docs/preview-report-hero.png)
+
+<p align="center">
+  <img src="docs/preview-report-words.png" width="49%" alt="弹幕与高频词">
+  <img src="docs/preview-report-quote.png" width="49%" alt="随机一句原话">
+</p>
+
+![粉丝称号](docs/preview-report-badges.png)
+
 ## 用起来是什么样
 
 1. 解压 release 里的 zip，双击 `HinomeAnnualReport.exe`
@@ -38,6 +55,7 @@ build_dist.py                            组装绿色便携目录 dist/HinomeAnn
 build_quotes.py                          从 live-archive 更新 data/quotes.json
 build_preview.js                         重新生成 preview.html
 build_merged_2026.py                     重建 2026 数据包（需本地两库，CI 不跑）
+docs/                                    README 用的界面与报告预览截图
 .github/workflows/release.yml             构建 + 打 zip + 发布 Release
 ```
 
