@@ -74,7 +74,8 @@ h2{font-size:clamp(30px,5.5vw,52px);line-height:1.2;margin:0 0 14px;letter-spaci
 .stat .name{margin-top:12px;color:#d6dcf5;font-size:14px;letter-spacing:.12em}
 
 /* quote / timeline */
-.quote{border-left:3px solid var(--pink);padding:6px 0 6px 20px;font-size:20px;line-height:1.7;color:#fff}
+.quote{border-left:3px solid var(--pink);padding:6px 0 6px 20px;font-size:20px;line-height:1.7;color:#fff;
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 .meta-line{color:var(--muted);font-size:14px;margin-top:18px;line-height:1.8}
 .timeline{display:flex;gap:16px;align-items:flex-start;margin-top:24px}
 .dot{width:13px;height:13px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 7px rgba(255,107,150,.16);margin-top:7px;flex:none}
@@ -84,9 +85,9 @@ h2{font-size:clamp(30px,5.5vw,52px);line-height:1.2;margin:0 0 14px;letter-spaci
 .chip{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:15px}
 .chip em{font-style:normal;color:var(--pink);margin-left:7px;font-size:12px}
 .msg-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.msg-list li{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 18px;
+.msg-list li{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:14px 18px;
   border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
-.msg-list .txt{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msg-list .txt{font-size:16px;line-height:1.65;flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 .msg-list .cnt{color:var(--orange);font-weight:700;flex:none}
 
 /* bars */
