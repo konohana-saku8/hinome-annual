@@ -7,7 +7,15 @@ import ctypes
 import os
 import shutil
 import struct
+import sys
 from ctypes import wintypes
+
+# CI 的 Windows runner 默认控制台是 cp1252，中文 print 会抛 UnicodeEncodeError
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(BASE, "node_modules", "electron", "dist")
